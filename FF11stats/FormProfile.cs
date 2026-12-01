@@ -29,9 +29,12 @@ namespace FF11stats
             comboBox5.SelectedIndex = cd.Mentor;
             comboBox6.SelectedIndex = cd.Gladiators;
             comboBox15.SelectedIndex = cd.Mercenary;
-            numericUpDown3.Value = cd.AutomatonSkill[0] + cd.MstlvlPup;
-            numericUpDown4.Value = cd.AutomatonSkill[1] + cd.MstlvlPup;
-            numericUpDown5.Value = cd.AutomatonSkill[2] + cd.MstlvlPup;
+            numericUpDown3.Maximum += cd.MstlvlPup;
+            numericUpDown3.Value = cd.AutomatonSkill[0];
+            numericUpDown4.Maximum += cd.MstlvlPup;
+            numericUpDown4.Value = cd.AutomatonSkill[1];
+            numericUpDown5.Maximum += cd.MstlvlPup;
+            numericUpDown5.Value = cd.AutomatonSkill[2];
             comboBox4.SelectedIndex = cd.Campaign & 0x03;
             comboBox8.SelectedIndex = ( cd.Campaign & 0xFC ) >>> 2;
             comboBox9.SelectedIndex = cd.CoalitionEvaluation & 0x0000_000F;
@@ -56,9 +59,11 @@ namespace FF11stats
             cd.Mentor = comboBox5.SelectedIndex;
             cd.Gladiators = comboBox6.SelectedIndex;
             cd.Mercenary = comboBox15.SelectedIndex;
+            cd.AutomatonSkill = [numericUpDown3.Value, numericUpDown4.Value, numericUpDown5.Value];
             cd.Campaign = comboBox4.SelectedIndex | comboBox8.SelectedIndex << 2;
             cd.CoalitionEvaluation = comboBox9.SelectedIndex | comboBox10.SelectedIndex << 4 | comboBox11.SelectedIndex << 8 | comboBox12.SelectedIndex << 12 | comboBox13.SelectedIndex << 16 | comboBox14.SelectedIndex << 20;
             cd.Unity = comboBox7.SelectedIndex;
+            cd.WingSkill = (sbyte)numericUpDown6.Value;
             DialogResult = DialogResult.OK;
             Close();
             return;

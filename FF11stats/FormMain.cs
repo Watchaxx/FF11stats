@@ -17,6 +17,7 @@ namespace FF11stats
             } else {
                 SetTitle( edit.Split( '\\' )[^1] );
                 ChangeStatus( $"Load from {edit}" );
+                VerifyEmiCompNum();
             }
             label1.Text = cd.Name;
 #if DEBUG
@@ -78,6 +79,61 @@ namespace FF11stats
             form.ShowDialog();
             form?.Dispose();
             Cursor = Cursors.Default;
+            return;
+        }
+
+        /// <summary>
+        /// エミネンス・レコードのコンプリート数を検証する
+        /// </summary>
+        private void VerifyEmiCompNum()
+        {
+            int c = 0;
+            DisplayStrings d = new();
+            (sbyte[], Dictionary<byte, string>, ToolStripMenuItem)[] e = [
+                (cd.EmiTutorialBasics, d.EmiTutorialBasics, toolStripMenuItem101), (cd.EmiTutorialIntermediate, d.EmiTutorialIntermediate, toolStripMenuItem102),
+                (cd.EmiTutorialIntermediate2, d.EmiTutorialIntermediate2, toolStripMenuItem194), (cd.EmiTutorialSynthesis, d.EmiTutorialSynthesis, toolStripMenuItem103),
+                (cd.EmiTutorialQuests1, d.EmiTutorialQuests1, toolStripMenuItem104), (cd.EmiTutorialArtifact, d.EmiTutorialArtifact, toolStripMenuItem105),
+                (cd.EmiTutorialLvlcap, d.EmiTutorialLvlcap, toolStripMenuItem106), (cd.EmiTutorialGrowth, d.EmiTutorialGrowth, toolStripMenuItem195),
+                (cd.EmiTutorialStorage, d.EmiTutorialStorage, toolStripMenuItem107), (cd.EmiTutorialWS, d.EmiTutorialWS, toolStripMenuItem108),
+                (cd.EmiTutorialRhapsodies, d.EmiTutorialRhapsodies, toolStripMenuItem109), (cd.EmiTutorialSandoria, d.EmiTutorialSandoria, toolStripMenuItem110),
+                (cd.EmiTutorialBastok, d.EmiTutorialBastok, toolStripMenuItem111), (cd.EmiTutorialWindurst, d.EmiTutorialWindurst, toolStripMenuItem112),
+                (cd.EmiTutorialZilart, d.EmiTutorialZilart, toolStripMenuItem113), (cd.EmiTutorialPromathia, d.EmiTutorialPromathia, toolStripMenuItem114),
+                (cd.EmiTutorialAhturhgan, d.EmiTutorialAhturhgan, toolStripMenuItem115), (cd.EmiTutorialAltana, d.EmiTutorialAltana, toolStripMenuItem116),
+                (cd.EmiTutorialAdoulin, d.EmiTutorialAdoulin, toolStripMenuItem117),
+                (cd.EmiCombatGeneral, d.EmiCombatGeneral, toolStripMenuItem118), (cd.EmiCombatSpoils, d.EmiCombatSpoils, toolStripMenuItem119),
+                (cd.EmiCombatOriginalArea, d.EmiCombatOriginalArea, toolStripMenuItem120), (cd.EmiCombatAdoulinArea, d.EmiCombatAdoulinArea, toolStripMenuItem121),
+                (cd.EmiCombatZilartArea, d.EmiCombatZilartArea, toolStripMenuItem122), (cd.EmiCombatPromathiaArea, d.EmiCombatPromathiaArea, toolStripMenuItem123),
+                (cd.EmiCombatAhturhganArea, d.EmiCombatAhturhganArea, toolStripMenuItem124), (cd.EmiCombatGoddessArea, d.EmiCombatGoddessArea, toolStripMenuItem125),
+                (cd.EmiCombatAbysseaArea, d.EmiCombatAbysseaArea, toolStripMenuItem126), (cd.EmiCombatEschaArea, d.EmiCombatEschaArea, toolStripMenuItem127),
+                (cd.EmiFishingGeneral, d.EmiFishingGeneral, toolStripMenuItem128), (cd.EmiFishingTenacity, d.EmiFishingTenacity, toolStripMenuItem129),
+                (cd.EmiCraftingGeneral, d.EmiCraftingGeneral, toolStripMenuItem130), (cd.EmiCraftingEscutcheonsWoodworking, d.EmiCraftingEscutcheons, toolStripMenuItem131),
+                (cd.EmiCraftingEscutcheonsClothcraft, d.EmiCraftingEscutcheons, toolStripMenuItem132), (cd.EmiCraftingEscutcheonsAlchemy, d.EmiCraftingEscutcheons, toolStripMenuItem133),
+                (cd.EmiCraftingEscutcheonsBonecraft, d.EmiCraftingEscutcheons, toolStripMenuItem134), (cd.EmiCraftingEscutcheonsCooking, d.EmiCraftingEscutcheons, toolStripMenuItem135),
+                (cd.EmiCraftingEscutcheonsGoldsmithing, d.EmiCraftingEscutcheons, toolStripMenuItem136), (cd.EmiCraftingEscutcheonsLeathercraft, d.EmiCraftingEscutcheons, toolStripMenuItem137),
+                (cd.EmiCraftingEscutcheonsSmithing, d.EmiCraftingEscutcheons, toolStripMenuItem138),
+                (cd.EmiHarvestingGeneral, d.EmiHarvestingGeneral, toolStripMenuItem139), (cd.EmiHarvestingOriginalArea, d.EmiHarvestingOriginalArea, toolStripMenuItem140),
+                (cd.EmiHarvestingAdoulinArea, d.EmiHarvestingAdoulinArea, toolStripMenuItem141), (cd.EmiHarvestingZilartArea, d.EmiHarvestingZilartArea, toolStripMenuItem142),
+                (cd.EmiHarvestingPromathiaArea, d.EmiHarvestingPromathiaArea, toolStripMenuItem143), (cd.EmiHarvestingAhturhganArea, d.EmiHarvestingAhturhganArea, toolStripMenuItem144),
+                (cd.EmiHarvestingGoddessArea, d.EmiHarvestingGoddessArea, toolStripMenuItem145), (cd.EmiHarvestingAbysseaArea, d.EmiHarvestingAbysseaArea, toolStripMenuItem146),
+                (cd.EmiContentLairReive, d.EmiContentLairReive, toolStripMenuItem147), (cd.EmiContentColonizationReive, d.EmiContentColonizationReive, toolStripMenuItem148),
+                (cd.EmiContentWildskeeperReive, d.EmiContentWildskeeperReive, toolStripMenuItem149), (cd.EmiContentOther, d.EmiContentOther, toolStripMenuItem150),
+                (cd.EmiContentDynamis, d.EmiContentDynamis, toolStripMenuItem151), (cd.EmiContentLimbus, d.EmiContentLimbus, toolStripMenuItem152),
+                (cd.EmiContentZNM, d.EmiContentZNM, toolStripMenuItem153), (cd.EmiContentVagary, d.EmiContentVagary, toolStripMenuItem154),
+                (cd.EmiContentOmen, d.EmiContentOmen, toolStripMenuItem155), (cd.EmiContentOdyssey, d.EmiContentOdyssey, toolStripMenuItem156),
+                (cd.EmiContentSortie, d.EmiContentSortie, toolStripMenuItem157),
+                (cd.EmiAchievementsJobLevels, d.EmiAchievementsJobLevels, toolStripMenuItem158), (cd.EmiAchievementsFame, d.EmiAchievementsFame, toolStripMenuItem159),
+                (cd.EmiUnityWanted, d.EmiUnityWanted, toolStripMenuItem160),
+                (cd.EmiVanaversary15, d.EmiVanaversary15, toolStripMenuItem161),
+                (cd.EmiFaithAscension, d.EmiFaithAscension, toolStripMenuItem235),
+                (cd.EmiOtherRoeQuests1, d.EmiOtherRoeQuests1, toolStripMenuItem162), (cd.EmiOtherRoeQuests2, d.EmiOtherRoeQuests2, toolStripMenuItem163), (cd.EmiOtherRoeQuests3, d.EmiOtherRoeQuests3, toolStripMenuItem164)];
+
+            foreach( (sbyte[] g,Dictionary<byte,string>r, ToolStripMenuItem m) in e ) {
+                int t = g.Count( x => x != 0 );
+
+                c += t;
+                m.Checked = t == r.Count;
+            }
+            cd.EmiCompleted = c;
             return;
         }
 
@@ -163,7 +219,7 @@ namespace FF11stats
         {
             using FormNewChr f = new();
 
-            if( f.ShowDialog() == DialogResult.OK ) {
+            if( f.ShowDialog() is DialogResult.OK ) {
                 SetTitle();
                 label1.Text = cd.Name;
                 ChangeStatus( "Ready" );
@@ -176,12 +232,13 @@ namespace FF11stats
             using OpenFileDialog ofd = new();
 
             ofd.Filter = "キャラクタ ファイル|*.chr";
-            if( ofd.ShowDialog() == DialogResult.OK ) {
+            if( ofd.ShowDialog() is DialogResult.OK ) {
                 LoadJson( ofd.FileName );
                 edit = ofd.FileName;
                 SetTitle( ofd.SafeFileName );
                 label1.Text = cd.Name;
                 ChangeStatus( $"Load from {edit}" );
+                VerifyEmiCompNum();
             }
             return;
         }
@@ -442,7 +499,7 @@ namespace FF11stats
             case "toolStripMenuItem205":
             case "toolStripMenuItem206":
             case "toolStripMenuItem207":
-            case "toolStripMenuItem208": //預11
+            case "toolStripMenuItem208":    //預11
             case "toolStripMenuItem209":
             case "toolStripMenuItem210":
             case "toolStripMenuItem211":
@@ -452,7 +509,7 @@ namespace FF11stats
             case "toolStripMenuItem215":
             case "toolStripMenuItem216":
             case "toolStripMenuItem217":
-            case "toolStripMenuItem218": //預21
+            case "toolStripMenuItem218":    //預21
             case "toolStripMenuItem219":
             case "toolStripMenuItem220":
             case "toolStripMenuItem221":
@@ -462,9 +519,10 @@ namespace FF11stats
             case "toolStripMenuItem225":
             case "toolStripMenuItem226":
             case "toolStripMenuItem227":
-            case "toolStripMenuItem228": //預31
+            case "toolStripMenuItem228":    //預31
             case "toolStripMenuItem229":
             case "toolStripMenuItem230":
+            case "toolStripMenuItem236":    //アタッチメント
                 ShowForm( new FormItems( i.Name ) );
                 break;
             case "toolStripMenuItem231":
@@ -532,7 +590,7 @@ namespace FF11stats
                 ShowForm( new FormQuests( i ) );
                 break;
             //エミネンス・レコード
-            case "toolStripMenuItem101":
+            case "toolStripMenuItem101":    //チュートリアル
             case "toolStripMenuItem102":
             case "toolStripMenuItem194":
             case "toolStripMenuItem103":
@@ -542,38 +600,18 @@ namespace FF11stats
             case "toolStripMenuItem195":
             case "toolStripMenuItem107":
             case "toolStripMenuItem108":
-                ShowForm( new FormQuests( i ) );
-                break;
             case "toolStripMenuItem109":
-                ShowForm( new FormEmiTutorialRhapsodies() );
-                break;
             case "toolStripMenuItem110":
-                ShowForm( new FormEmiTutorialSandoria( Mission.Sandoria ) );
-                break;
             case "toolStripMenuItem111":
-                ShowForm( new FormEmiTutorialSandoria( Mission.Bastok ) );
-                break;
             case "toolStripMenuItem112":
-                ShowForm( new FormEmiTutorialSandoria( Mission.Windurst ) );
-                break;
             case "toolStripMenuItem113":
-                ShowForm( new FormEmiTutorialZilart( Mission.Zilart ) );
-                break;
             case "toolStripMenuItem114":
-                ShowForm( new FormEmiTutorialZilart( Mission.Promathia ) );
-                break;
             case "toolStripMenuItem115":
-                ShowForm( new FormEmiTutorialZilart( Mission.Ahturhgan ) );
-                break;
             case "toolStripMenuItem116":
-                ShowForm( new FormEmiTutorialZilart( Mission.Altana ) );
-                break;
             case "toolStripMenuItem117":
-                ShowForm( new FormEmiTutorialZilart( Mission.Adoulin ) );
-                break;
-            case "toolStripMenuItem118":
+            case "toolStripMenuItem118":    //戦闘：広域
             case "toolStripMenuItem119":
-            case "toolStripMenuItem120":
+            case "toolStripMenuItem120":    //戦闘：エリア別
             case "toolStripMenuItem121":
             case "toolStripMenuItem122":
             case "toolStripMenuItem123":
@@ -581,9 +619,9 @@ namespace FF11stats
             case "toolStripMenuItem125":
             case "toolStripMenuItem126":
             case "toolStripMenuItem127":
-            case "toolStripMenuItem128":
+            case "toolStripMenuItem128":    //釣り
             case "toolStripMenuItem129":
-            case "toolStripMenuItem130":
+            case "toolStripMenuItem130":    //合成
             case "toolStripMenuItem131":
             case "toolStripMenuItem132":
             case "toolStripMenuItem133":
@@ -592,7 +630,7 @@ namespace FF11stats
             case "toolStripMenuItem136":
             case "toolStripMenuItem137":
             case "toolStripMenuItem138":
-            case "toolStripMenuItem139":
+            case "toolStripMenuItem139":    //採集
             case "toolStripMenuItem140":
             case "toolStripMenuItem141":
             case "toolStripMenuItem142":
@@ -600,7 +638,7 @@ namespace FF11stats
             case "toolStripMenuItem144":
             case "toolStripMenuItem145":
             case "toolStripMenuItem146":
-            case "toolStripMenuItem147":
+            case "toolStripMenuItem147":    //コンテンツ
             case "toolStripMenuItem148":
             case "toolStripMenuItem149":
             case "toolStripMenuItem150":
@@ -611,15 +649,18 @@ namespace FF11stats
             case "toolStripMenuItem155":
             case "toolStripMenuItem156":
             case "toolStripMenuItem157":
-            case "toolStripMenuItem158":
+            case "toolStripMenuItem158":    //アチーブメント
             case "toolStripMenuItem159":
-            case "toolStripMenuItem160":
-            case "toolStripMenuItem161":
-            case "toolStripMenuItem235":
-            case "toolStripMenuItem162":
+            case "toolStripMenuItem160":    //ユニティ
+            case "toolStripMenuItem161":    //アニバーサリ
+            case "toolStripMenuItem235":    //フェイスアセンド
+            case "toolStripMenuItem162":    //その他
             case "toolStripMenuItem163":
             case "toolStripMenuItem164":
                 ShowForm( new FormQuests( i ) );
+                break;
+            case "toolStripMenuItem237":    //釣果
+                ShowForm( new FormItems( i.Name ) );
                 break;
             /*
         case "toolStripMenuItem179":

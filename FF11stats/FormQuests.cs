@@ -117,6 +117,51 @@ namespace FF11stats
                 rd = new( ds.EmiTutorialWS );
                 Text = $"目標/チュートリアル/{menu.Text}";
                 break;
+            case "toolStripMenuItem109":
+                dat = cd.EmiTutorialRhapsodies;
+                rd = new( ds.EmiTutorialRhapsodies );
+                Text = $"目標/チュートリアル/{menu.Text}";
+                break;
+            case "toolStripMenuItem110":
+                dat = cd.EmiTutorialSandoria;
+                rd = new( ds.EmiTutorialSandoria );
+                Text = $"目標/チュートリアル/{menu.Text}";
+                break;
+            case "toolStripMenuItem111":
+                dat = cd.EmiTutorialBastok;
+                rd = new( ds.EmiTutorialBastok );
+                Text = $"目標/チュートリアル/{menu.Text}";
+                break;
+            case "toolStripMenuItem112":
+                dat = cd.EmiTutorialWindurst;
+                rd = new( ds.EmiTutorialWindurst );
+                Text = $"目標/チュートリアル/{menu.Text}";
+                break;
+            case "toolStripMenuItem113":
+                dat = cd.EmiTutorialZilart;
+                rd = new( ds.EmiTutorialZilart );
+                Text = $"目標/チュートリアル/{menu.Text}";
+                break;
+            case "toolStripMenuItem114":
+                dat = cd.EmiTutorialPromathia;
+                rd = new( ds.EmiTutorialPromathia );
+                Text = $"目標/チュートリアル/{menu.Text}";
+                break;
+            case "toolStripMenuItem115":
+                dat = cd.EmiTutorialAhturhgan;
+                rd = new( ds.EmiTutorialAhturhgan );
+                Text = $"目標/チュートリアル/{menu.Text}";
+                break;
+            case "toolStripMenuItem116":
+                dat = cd.EmiTutorialAltana;
+                rd = new( ds.EmiTutorialAltana );
+                Text = $"目標/チュートリアル/{menu.Text}";
+                break;
+            case "toolStripMenuItem117":
+                dat = cd.EmiTutorialAdoulin;
+                rd = new( ds.EmiTutorialAdoulin );
+                Text = $"目標/チュートリアル/{menu.Text}";
+                break;
             case "toolStripMenuItem118":
                 dat = cd.EmiCombatGeneral;
                 rd = new( ds.EmiCombatGeneral );
@@ -355,7 +400,7 @@ namespace FF11stats
             case "toolStripMenuItem235":
                 dat = cd.EmiFaithAscension;
                 rd = new( ds.EmiFaithAscension );
-                Text = "目標/フェイスアセンド枠";
+                Text = $"目標/フェイスアセンド/{menu.Text}";
                 break;
             }
             num = Math.Max( dat.Length, rd.Count );
@@ -388,7 +433,7 @@ namespace FF11stats
             userControl11.NumComp = $"{NumComp}{p}";
         }
 
-#pragma warning disable IDE0305
+#pragma warning disable IDE0306
         private void Button_Click( UserControl1.ButtonEventArgs e )
         {
             if( e.apply is true ) {

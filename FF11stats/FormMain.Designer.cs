@@ -185,6 +185,8 @@
             toolStripMenuItem93 = new ToolStripMenuItem();
             toolStripMenuItem128 = new ToolStripMenuItem();
             toolStripMenuItem129 = new ToolStripMenuItem();
+            toolStripSeparator6 = new ToolStripSeparator();
+            toolStripMenuItem237 = new ToolStripMenuItem();
             toolStripMenuItem94 = new ToolStripMenuItem();
             toolStripMenuItem130 = new ToolStripMenuItem();
             toolStripMenuItem131 = new ToolStripMenuItem();
@@ -290,6 +292,8 @@
             toolStripSeparator4 = new ToolStripSeparator();
             toolStripMenuItem231 = new ToolStripMenuItem();
             toolStripMenuItem232 = new ToolStripMenuItem();
+            toolStripSeparator5 = new ToolStripSeparator();
+            toolStripMenuItem236 = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             contextMenuStrip1.SuspendLayout();
             contextMenuStrip4.SuspendLayout();
@@ -1411,7 +1415,7 @@
             // 
             // toolStripMenuItem93
             // 
-            toolStripMenuItem93.DropDownItems.AddRange( new ToolStripItem[] { toolStripMenuItem128, toolStripMenuItem129 } );
+            toolStripMenuItem93.DropDownItems.AddRange( new ToolStripItem[] { toolStripMenuItem128, toolStripMenuItem129, toolStripSeparator6, toolStripMenuItem237 } );
             toolStripMenuItem93.Name = "toolStripMenuItem93";
             toolStripMenuItem93.Size = new Size( 165, 22 );
             toolStripMenuItem93.Text = "釣り(&F)";
@@ -1419,16 +1423,28 @@
             // toolStripMenuItem128
             // 
             toolStripMenuItem128.Name = "toolStripMenuItem128";
-            toolStripMenuItem128.Size = new Size( 142, 22 );
+            toolStripMenuItem128.Size = new Size( 181, 22 );
             toolStripMenuItem128.Text = "釣り：全般";
             toolStripMenuItem128.Click +=  ToolStripMenuItem12_Click ;
             // 
             // toolStripMenuItem129
             // 
             toolStripMenuItem129.Name = "toolStripMenuItem129";
-            toolStripMenuItem129.Size = new Size( 142, 22 );
+            toolStripMenuItem129.Size = new Size( 181, 22 );
             toolStripMenuItem129.Text = "釣り：「根気」";
             toolStripMenuItem129.Click +=  ToolStripMenuItem12_Click ;
+            // 
+            // toolStripSeparator6
+            // 
+            toolStripSeparator6.Name = "toolStripSeparator6";
+            toolStripSeparator6.Size = new Size( 178, 6 );
+            // 
+            // toolStripMenuItem237
+            // 
+            toolStripMenuItem237.Name = "toolStripMenuItem237";
+            toolStripMenuItem237.Size = new Size( 181, 22 );
+            toolStripMenuItem237.Text = "釣りあげた獲物の種類";
+            toolStripMenuItem237.Click +=  ToolStripMenuItem12_Click ;
             // 
             // toolStripMenuItem94
             // 
@@ -1870,9 +1886,9 @@
             // 
             // contextMenuStrip10
             // 
-            contextMenuStrip10.Items.AddRange( new ToolStripItem[] { toolStripMenuItem185, toolStripMenuItem186, toolStripMenuItem187, toolStripMenuItem188, toolStripMenuItem189, toolStripSeparator4, toolStripMenuItem231, toolStripMenuItem232 } );
+            contextMenuStrip10.Items.AddRange( new ToolStripItem[] { toolStripMenuItem185, toolStripMenuItem186, toolStripMenuItem187, toolStripMenuItem188, toolStripMenuItem189, toolStripSeparator4, toolStripMenuItem231, toolStripMenuItem232, toolStripSeparator5, toolStripMenuItem236 } );
             contextMenuStrip10.Name = "contextMenuStrip10";
-            contextMenuStrip10.Size = new Size( 195, 164 );
+            contextMenuStrip10.Size = new Size( 195, 192 );
             // 
             // toolStripMenuItem185
             // 
@@ -2192,6 +2208,18 @@
             toolStripMenuItem232.Text = "アイテム検索(&S)";
             toolStripMenuItem232.Click +=  ToolStripMenuItem12_Click ;
             // 
+            // toolStripSeparator5
+            // 
+            toolStripSeparator5.Name = "toolStripSeparator5";
+            toolStripSeparator5.Size = new Size( 191, 6 );
+            // 
+            // toolStripMenuItem236
+            // 
+            toolStripMenuItem236.Name = "toolStripMenuItem236";
+            toolStripMenuItem236.Size = new Size( 194, 22 );
+            toolStripMenuItem236.Text = "アタッチメント(&A)";
+            toolStripMenuItem236.Click +=  ToolStripMenuItem12_Click ;
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF( 7F, 15F );
@@ -2492,5 +2520,9 @@
         private ToolStripMenuItem toolStripMenuItem233;
         private ToolStripMenuItem toolStripMenuItem234;
         private ToolStripMenuItem toolStripMenuItem235;
+        private ToolStripSeparator toolStripSeparator5;
+        private ToolStripMenuItem toolStripMenuItem236;
+        private ToolStripSeparator toolStripSeparator6;
+        private ToolStripMenuItem toolStripMenuItem237;
     }
 }

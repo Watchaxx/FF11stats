@@ -231,7 +231,7 @@
         public sbyte[] EmiTutorialArtifact { get; set; } = new sbyte[66];
         public sbyte[] EmiTutorialLvlcap { get; set; } = new sbyte[17];
         public sbyte[] EmiTutorialGrowth { get; set; } = new sbyte[5];
-        public sbyte[] EmiTutorialStorage { get; set; } = new sbyte[17];
+        public sbyte[] EmiTutorialStorage { get; set; } = new sbyte[13];
         public sbyte[] EmiTutorialWS { get; set; } = new sbyte[14];
         public sbyte[] EmiTutorialRhapsodies { get; set; } = new sbyte[24];
         public sbyte[] EmiTutorialSandoria { get; set; } = new sbyte[20];

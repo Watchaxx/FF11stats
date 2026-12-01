@@ -173,6 +173,14 @@ namespace FF11stats
                 rd = new( ds.Celestite );
                 Text = "セレスタイト";
                 break;
+            case "toolStripMenuItem236":
+                rd = new( ds.Attachment );
+                Text = "オートマトンのアタッチメント";
+                break;
+            case "toolStripMenuItem237":
+                rd = new( ds.Fish );
+                Text = "釣りあげた獲物の種類";
+                break;
             default:
                 throw new InvalidOperationException( "フォームの初期化エラー" );
             }

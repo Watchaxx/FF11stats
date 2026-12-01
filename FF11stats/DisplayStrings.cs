@@ -1,4 +1,6 @@
-﻿using Dic = System.Collections.Generic.Dictionary<byte, string>;
+﻿using static System.Linq.Enumerable;
+using static FF11stats.Program;
+using Dic = System.Collections.Generic.Dictionary<byte, string>;
 using Itm = System.Collections.Generic.Dictionary<ushort, string>;
 
 namespace FF11stats
@@ -403,13 +405,14 @@ namespace FF11stats
         const string lv75 = "レベル75";
         const string lv99 = "レベル99";
         const string Ascension = "フェイスアセンド枠";
+        const string celestiteOf = "のセレスタイト";
 
-        #region フェイスポイント
+        #region フェイスアセンド
         internal string[] FaithPtHpMp { get; } = ["HP上限", "MP上限"];
         internal string[] FaithPtStatus { get; } = ["STR", "DEX", "VIT", "AGI", "INT", "MND", "CHR"];
         internal string[] FaithPtSkill { get; } = ["戦闘スキル", "魔法スキル"];
         internal Itm Celestite { get; } = new( 6 ) {
-            { 30720, "命中のセレスタイト" }, { 30721, "回避のセレスタイト" }, { 30722, "攻撃のセレスタイト" }, { 30723, "防御のセレスタイト" }, { 30724, "魔攻のセレスタイト" }, { 30725, "魔防のセレスタイト" } };
+            { 30720, $"命中{celestiteOf}" }, { 30721, $"回避{celestiteOf}" }, { 30722, $"攻撃{celestiteOf}" }, { 30723, $"防御{celestiteOf}" }, { 30724, $"魔攻{celestiteOf}" }, { 30725, $"魔防{celestiteOf}" } };
         #endregion
         #region クエスト
         internal Dic QuestBs { get; } = new( 100 ) { { 0, "セイレーンの涙" }, { 1, "ガルカと少女" }, { 2, "ようこそバストゥークへ" }, { 3, "待ち人来たらず" }, { 4, "クゥダフの呪い" },
@@ -654,6 +657,15 @@ namespace FF11stats
         internal Dic EmiTutorialWS { get; } = new( 14 ) { { 0, "夢想阿修羅拳" }, { 1, "エヴィサレーション" }, { 2, "サベッジブレード" }, { 3, "グラウンドストライク" }, { 4, "デシメーション" },
             { 05, "スチールサイクロン" }, { 6, "スパイラルヘル" }, { 7, "インパルスドライヴ" }, { 8, "空" }, { 9, "九之太刀・花車" },
             { 10, "ブラックヘイロー" }, { 11, "レトリビューション" }, { 12, "エンピリアルアロー" }, { 13, "デトネーター" } };
+        internal Dic EmiTutorialRhapsodies { get; } = Msn( Mission.Rhapsodies );
+        internal Dic EmiTutorialSandoria { get; } = Msn( Mission.Sandoria );
+        internal Dic EmiTutorialBastok { get; } = Msn( Mission.Bastok );
+        internal Dic EmiTutorialWindurst { get; } = Msn( Mission.Windurst );
+        internal Dic EmiTutorialZilart { get; } = Msn( Mission.Zilart );
+        internal Dic EmiTutorialPromathia { get; } = Msn( Mission.Promathia );
+        internal Dic EmiTutorialAhturhgan { get; } = Msn( Mission.Ahturhgan );
+        internal Dic EmiTutorialAltana { get; } = Msn( Mission.Altana );
+        internal Dic EmiTutorialAdoulin { get; } = Msn( Mission.Adoulin );
         #endregion
         #region 戦闘：広域
         internal Dic EmiCombatGeneral { get; } = new( 26 ) {
@@ -1854,9 +1866,33 @@ namespace FF11stats
             { 23937, "PDボード+4" }, { 23982, "PDガウン+4" }, { 24027, "PDブレーサー+4" }, { 24072, "PDパンツ+4" }, { 24117, "PDローファー+4" },
             { 23938, "BAガレーロ+4" }, { 23983, "BAチュニック+4" }, { 24028, "BAミテーヌ+4" }, { 24073, "BAパンツ+4" }, { 24118, "BAサンダル+4" },
             { 23939, "FUバンド+4" }, { 23984, "FUコート+4" }, { 24029, "FUミトン+4" }, { 24074, "FUトラウザ+4" }, { 24119, "FUブーツ+4" } };
-        /// <summary>釣りあげた獲物の種類
-        /// 
-        /// </summary>
+        /// <summary>アタッチメント</summary>
+        internal Itm Attachment { get; } = new( 117 ) {
+            { 2238, "ストロボ" }, { 2239, "T.スプリング" }, { 2240, "インヒビター" }, { 2241, "T.スプリングII" }, { 2322, "アチューナー" }, { 2347, "R.シールド" },
+            { 2409, "フレイムホルダー" }, { 3307, "ヒートキャパシター" }, { 9032, "ストロボII" }, { 9033, "T.スプリングIII" }, { 9065, "インヒビターII" }, { 9131, "T.スプリングIV" },
+            { 9132, "H.キャパシターII" }, { 9229, "チェインアンプ" }, { 9230, "チェインアンプII" }, { 9880, "T.スプリングV" }, { 9885, "マグニプラッグ" }, { 9886, "マグニプラッグII" },
+            { 2242, "マナブースター" }, { 2243, "ラウドスピーカー" }, { 2244, "スキャナー" }, { 2245, "ラウドスピーカーII" }, { 2323, "T.プロセッサー" }, { 2348, "トランキライザー" },
+            { 2410, "アイスメーカー" }, { 3308, "パワークーラー" }, { 9034, "ラウドスピーカーIII" }, { 9035, "トランキライザーII" }, { 9066, "アンプリファイアー" }, { 9133, "ラウドスピーカーIV" },
+            { 9134, "トランキライザーIII" }, { 9135, "アンプリファイアII" }, { 9881, "ラウドスピーカーV" }, { 9882, "トランキライザーIV" }, { 9887, "アルカノクラッチ" }, { 9888, "アルカノクラッチII" },
+            { 2246, "アクセラレーター" }, { 2247, "スコープ" }, { 2248, "パターンリーダー" }, { 2249, "アクセラレーターII" },
+            { 2324, "ドラムマガジン" }, { 2349, "ターボチャージャー" }, { 2411, "レプリケーター" }, { 2415, "T.チャージャーII" },
+            { 3309, "バラージタービン" }, { 9036, "スコープII" }, { 9037, "アクセラレーターIII" }, { 9067, "リピーター" },
+            { 9136, "アクセラレーターIV" }, { 9137, "スコープIII" }, { 9884, "スコープIV" }, { 9889, "トゥルーサイツ" },
+            { 2250, "S.アブソーバー" }, { 2251, "アーマープレート" }, { 2252, "アナライザー" }, { 2253, "アーマープレートII" }, { 2325, "イコライザー" },
+            { 2350, "シュルツン" }, { 2412, "ハンマーミル" }, { 3310, "バリアモジュールII" }, { 9038, "S.アブソーバーII" }, { 9039, "アーマープレートIII" },
+            { 9068, "バリアモジュール" }, { 9138, "アーマープレートIV" }, { 9139, "S.アブソーバーIII" },
+            { 2254, "スタビライザー" }, { 2255, "ヴォルトガン" }, { 2256, "ヒートシーカー" }, { 2257, "スタビライザーII" }, { 2326, "ターゲットマーカー" },
+            { 2351, "ダイナモ" }, { 2413, "コイラー" }, { 3311, "ガルバナイザー" }, { 9040, "スタビライザーIII" }, { 9041, "コイラーII" },
+            { 9069, "ダイナモII" }, { 9140, "スタビライザーIV" }, { 9141, "ダイナモIII" }, { 9883, "スタビライザーV" },
+            { 2258, "マナジャマー" }, { 2259, "ヒートシンク" }, { 2260, "ステルススクリーン" }, { 2261, "マナジャマーII" }, { 2327, "マナチャネラー" },
+            { 2352, "コンデンサー" }, { 2414, "スチームジャケット" }, { 3312, "パーコレーター" }, { 9042, "マナジャマーIII" }, { 9043, "S.スクリーンII" },
+            { 9070, "レジスター" }, { 9071, "レジスターII" }, { 9142, "マナジャマーIV" }, { 9233, "マナチャネラーII" },
+            { 2262, "オートリペアキット" }, { 2263, "フラッシュバルブ" }, { 2264, "ダメージゲージ" }, { 2265, "A.リペアキットII" }, { 2328, "イレーザー" },
+            { 2353, "O.ファイバー" }, { 2416, "V.チューブII" }, { 3313, "V.チューブ" }, { 9044, "A.リペアキットIII" }, { 9072, "アカニックセル" },
+            { 9073, "アカニックセルII" }, { 9143, "A.リペアキットIV" }, { 9234, "O.ファイバーII" }, { 9280, "ダメージゲージII" },
+            { 2266, "マナタンク" }, { 2267, "マナコンバーター" }, { 2268, "マナコンサーバー" }, { 2269, "マナタンクII" }, { 2329, "スモークスクリーン" },
+            { 2354, "エコノマイザー" }, { 3314, "ディスラプター" }, { 9045, "マナタンクIII" }, { 9074, "レギュレーター" }, { 9144, "マナタンクIV" }, };
+        /// <summary>釣りあげた獲物の種類</summary>
         internal Itm Fish { get; } = new( 164 ) {
             { 4318, "ビビキーアーチン" }, { 2216, "ランプマリモ" }, { 5125, "ファノエニュート" }, { 4443, "コバルトジェリー" },
             { 5447, "デニズアナス" }, { 4472, "ザリガニ" }, { 5960, "ウルブカザリガニ" }, { 4314, "ビビキーチョコボ" },
@@ -1910,7 +1946,7 @@ namespace FF11stats
             Dic ret = new( 45 );
 
             foreach( string t in s ) {
-                foreach( int j in Enumerable.Range( 1, 3 ) ) {
+                foreach( int j in Range( 1, 3 ) ) {
                     ret.Add( i, $"{se}{t}{j}" );
                     i++;
                 }
@@ -1923,17 +1959,85 @@ namespace FF11stats
             byte i = 0;
             Dic ret = new( 28 );
 
-            foreach( int j in Enumerable.Range( 1, 7 ) ) {
+            foreach( int j in Range( 1, 7 ) ) {
                 ret.Add( i, $"{se}{EschaZiTah}{j}" );
                 i++;
             }
-            foreach( int j in Enumerable.Range( 1, 10 ) ) {
+            foreach( int j in Range( 1, 10 ) ) {
                 ret.Add( i, $"{se}{EschaRuAun}{j}" );
                 i++;
             }
-            foreach( int j in Enumerable.Range( 1, 11 ) ) {
+            foreach( int j in Range( 1, 11 ) ) {
                 ret.Add( i, $"{se}{Reisenjima}{j}" );
                 i++;
+            }
+            return ret;
+        }
+
+        static Dic Msn( Mission m )
+        {
+            byte k = 0;
+            Dic ret = new();
+
+            switch( m ) {
+            case Mission.Rhapsodies:
+                int[] n = [3, 9, 12];
+
+                foreach( int i in Range( 1, n.Length ) ) {
+                    foreach( int j in Range( 1, n[i - 1] ) ) {
+                        ret.Add( k, $"ヴァナ・ディールの星唄 第{i}章 {j}" );
+                        k++;
+                    }
+                }
+                break;
+            case Mission.Sandoria:
+            case Mission.Bastok:
+            case Mission.Windurst:
+                string s = m switch {
+                    Mission.Sandoria => "サンドリア",
+                    Mission.Bastok => "バストゥーク",
+                    Mission.Windurst => "ウィンダス",
+                    _ => throw new InvalidOperationException()
+                };
+
+                n = new[] { 3, 3, 3, 1, 2, 2, 2, 2, 2 };
+                foreach( int i in Range( 1, 9 ) ) {
+                    foreach( int j in Range( 1, n[i - 1] ) ) {
+                        ret.Add( k, $"{s}Rank{i}-{j}" );
+                        k++;
+                    }
+                }
+                break;
+            case Mission.Zilart:
+                foreach( int i in Range( 1, 16 ) ) {
+                    ret.Add( k, $"ジラートの幻影 {i}" );
+                    k++;
+                }
+                break;
+            case Mission.Promathia:
+                foreach( int i in Range( 1, 8 ) ) {
+                    ret.Add( k, $"プロマシアの呪縛 第{i}章" );
+                    k++;
+                }
+                break;
+            case Mission.Ahturhgan:
+                foreach( int i in Range( 1, 6 ) ) {
+                    ret.Add( k, $"アトルガンの秘宝 {i}" );
+                    k++;
+                }
+                break;
+            case Mission.Altana:
+                foreach( int i in Range( 1, 8 ) ) {
+                    ret.Add( k, $"アルタナの神兵 {i}" );
+                    k++;
+                }
+                break;
+            case Mission.Adoulin:
+                foreach( int i in Range( 1, 5 ) ) {
+                    ret.Add( k, $"アドゥリンの魔境 第{i}章" );
+                    k++;
+                }
+                break;
             }
             return ret;
         }
